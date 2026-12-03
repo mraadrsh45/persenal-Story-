@@ -122,12 +122,13 @@
    {y:'2025 · AI, Robotics & Instruction',i:['AI & Robotics Internship (ML Vision, LIDAR & 3D Prototypes)','Robotics Instructor at Roboticshala & Technowskola','Mentored Students in Robotics Competitions'],m:'Applied machine learning to autonomous navigation while empowering STEM students through hands-on robotics.'},
    {y:'2025–2026 · Innovation & Leadership',i:['Convenor, Institution\'s Innovation Council (DBU)','Campus Ambassador, Innovation Mission Punjab (Mohali)','Multilingual: Hindi (C1), English (B1), Punjabi (B1)'],m:'Connecting students, faculty, and industry partners to foster campus-wide innovation and mentorship.'}
   ];
-  var ns='http://www.w3.org/2000/svg',sv=$('#tsv'),rains=[],fruits=[],seedEl,ringEl,activeIdx=-1,det=$('#ach-detail'),sproutEl=null;
+  var ns='http://www.w3.org/2000/svg',sv=$('#tsv'),rains=[],fruits=[],blossoms=[],seedEl,ringEl,activeIdx=-1,det=$('#ach-detail'),sproutEl=null;
   function mk(t,a,p){var e=document.createElementNS(ns,t);for(var k in a)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e}
   function showAchievement(idx){
-   if(idx===activeIdx||idx<0){activeIdx=-1;det.classList.remove('v');fruits.forEach(function(f){f.classList.remove('on')});return}
+   if(idx===activeIdx||idx<0){activeIdx=-1;det.classList.remove('v');fruits.concat(blossoms).forEach(function(f){f.classList.remove('on')});return}
    activeIdx=idx;var m=M[idx];
    fruits.forEach(function(f,i){f.classList.toggle('on',i===idx)});
+   blossoms.forEach(function(f,i){f.classList.toggle('on',i===idx)});
    det.innerHTML='<div class="top"><h5>'+m.y+'</h5><button class="cls" aria-label="Close achievement">&times;</button></div><ul>'+m.i.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><p>'+m.m+'</p>';
    det.querySelector('.cls').onclick=function(){showAchievement(-1)};
    det.classList.add('v');
@@ -171,9 +172,21 @@
    /* Localized gentle rain shower directly over the seed */
    for(var r=0;r<16;r++){var rx=488+r*8+(r%3)*3,ry=360+(r%5)*38;rains.push(mk('line',{x1:rx,y1:ry,x2:rx-3,y2:ry+18,class:'rain',style:'animation-delay:'+(r*.06)+'s'}))}
 
-   /* 4 colorful milestone fruits on the branches */
+   /* 4 colorful milestone fruits on Light-mode tree; 4 highlighted white flowers on Dark-mode Cherry Blossom tree */
    var fruitSpots=[[255,390],[355,255],[695,245],[785,365]];
    M.forEach(function(m,i){var sp=fruitSpots[i%fruitSpots.length],fg=makeFruit(sp[0],sp[1],i%4,i);fg._s=.72+i*.04;sv.appendChild(fg);fruits.push(fg)});
+   var bSpots=[[320,335],[445,215],[615,215],[735,330]];
+   M.forEach(function(m,i){
+    var sp=bSpots[i],bg=mk('g',{class:'blossom','data-idx':i,role:'button',tabindex:'0','aria-label':m.y,style:'filter:drop-shadow(0 0 12px rgba(255,255,255,.85))'},sv);
+    mk('circle',{cx:sp[0],cy:sp[1],r:22,fill:'rgba(255,255,255,.16)',stroke:'#FFFFFF','stroke-width':'1.8'},bg);
+    var fl=mk('g',{transform:'translate('+sp[0]+','+sp[1]+')'},bg);
+    for(var a=0;a<5;a++)mk('ellipse',{cx:0,cy:-10,rx:5.8,ry:8.8,fill:'#FFFFFF',transform:'rotate('+(a*72)+')'},fl);
+    mk('circle',{cx:0,cy:0,r:3.6,fill:'#E2E8F0'},fl);
+    bg._s=.72+i*.04;
+    bg.onclick=function(e){e.stopPropagation();showAchievement(i)};
+    bg.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();showAchievement(i)}};
+    blossoms.push(bg);
+   });
   })();
 
   /* Subtle B&W snowfall over the Dark-Mode Cherry Blossom tree */
@@ -213,6 +226,7 @@
     el.style.transform='scale('+sc.toFixed(3)+')';
    });
    fruits.forEach(function(f){f.classList.toggle('v',p>=f._s)});
+   blossoms.forEach(function(f){f.classList.toggle('v',p>=f._s)});
    $('#pc').textContent=Math.round(p*100);
   }
   function playGrowth(){if(playing)cancelAnimationFrame(raf);if(RM){setP(1);return}playing=true;var t0=performance.now();setP(0.01);

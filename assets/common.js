@@ -29,18 +29,23 @@ root.dataset.theme=tk;
  document.body.prepend(svg.firstChild);
 
  var navs=[
-  ['home','index.html','Home'],
-  ['about','about.html','About'],
-  ['experience','experience.html','Experience'],
-  ['achievements','achievements.html','Achievements'],
-  ['contact','contact.html','Contact']
+  ['home','index.html','Home','<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],
+  ['about','about.html','About','<circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/>'],
+  ['experience','experience.html','Work','<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'],
+  ['achievements','achievements.html','Tree','<path d="M12 22v-7m0-12c-3.5 0-6 2.8-6 6.2 0 2.7 1.8 4.8 4.2 5.4h3.6c2.4-.6 4.2-2.7 4.2-5.4C18 5.8 15.5 3 12 3z"/>'],
+  ['contact','contact.html','Contact','<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>']
  ];
  var hdr=document.createElement('header');
  hdr.className='nav';
  hdr.innerHTML='<a class="logo" href="index.html">LUXMAN <em>//</em> <span>KUMAR</span></a>'
- +'<nav class="links" aria-label="Pages">'+navs.map(function(n){return'<a href="'+n[1]+'"'+(n[0]===page?' class="on" aria-current="page"':'')+'>'+n[2]+'</a>'}).join('')+'</nav>'
+ +'<nav class="links" aria-label="Pages">'+navs.map(function(n){return'<a href="'+n[1]+'"'+(n[0]===page?' class="on" aria-current="page"':'')+'>'+(n[0]==='experience'?'Experience':n[0]==='achievements'?'Achievements':n[2])+'</a>'}).join('')+'</nav>'
  +'<div class="tools"><a class="soc" href="https://github.com/mraadrsh45" target="_blank" rel="noopener" aria-label="GitHub"><svg class="i"><use href="#gh"/></svg></a><a class="soc" href="https://www.linkedin.com/in/luxman-kumar" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="i"><use href="#in"/></svg></a><button id="theme" aria-label="Toggle light and dark theme"><svg class="i"><use href="#sun"/></svg></button></div>';
  document.body.prepend(hdr);
+
+ var mob=document.createElement('nav');
+ mob.className='mob-nav';mob.setAttribute('aria-label','Mobile Navigation');
+ mob.innerHTML=navs.map(function(n){return'<a href="'+n[1]+'"'+(n[0]===page?' class="on" aria-current="page"':'')+'><svg class="i" viewBox="0 0 24 24">'+n[3]+'</svg><span>'+n[2]+'</span></a>'}).join('');
+ document.body.appendChild(mob);
 
  $('#theme').onclick=function(){
   var t=root.dataset.theme==='dark'?'light':'dark';
@@ -59,8 +64,8 @@ root.dataset.theme=tk;
  /* Scroll-spy when all 5 sections are stacked on index.html */
  var ids=['home','about','experience','achievements','contact'],secs=ids.map(function(id){return document.getElementById(id)});
  if(secs.every(Boolean)){
-  var links=$$('.links a',hdr);
-  function spy(){var y=scrollY+innerHeight*.35,c=0;secs.forEach(function(s,i){if(s.offsetTop<=y)c=i});links.forEach(function(a,i){a.classList.toggle('on',i===c)})}
+  var links=$$('.links a',hdr),mLinks=$$('a',mob);
+  function spy(){var y=scrollY+innerHeight*.35,c=0;secs.forEach(function(s,i){if(s.offsetTop<=y)c=i});links.forEach(function(a,i){a.classList.toggle('on',i===c)});mLinks.forEach(function(a,i){a.classList.toggle('on',i===c)})}
   addEventListener('scroll',spy,{passive:true});spy();
  }
 })();
