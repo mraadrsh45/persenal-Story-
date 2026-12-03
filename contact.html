@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact — Luxman Kumar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head><body data-page="contact">
+<section class="sec dk" id="contact">
+<h2>Get in <b>Touch</b></h2>
+<p class="lead">Open to MERN Stack engineering, cybersecurity &amp; digital forensics consulting, and robotics mentorship.</p>
+<div class="ct">
+<div><h3>What can I help you build?</h3><div id="svs" class="sv-grid" role="radiogroup" aria-label="Service"></div>
+<button type="button" class="res-pill" id="open-res"><svg class="i"><use href="#doc"/></svg><span>Want to check my resume? Click here</span></button>
+</div>
+<div>
+<div class="msg-head"><h3>Message</h3>
+<svg class="cat-peek" viewBox="0 0 80 52" fill="none" aria-hidden="true">
+<path class="cat-tail" d="M58 40C68 38 74 28 70 21C67 17 63 20 65 25" stroke="#F4B63F" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="40" cy="40" rx="22" ry="12" fill="#1E293B" stroke="#F4B63F" stroke-width="1.4"/>
+<path d="M22 33L18 16L31 24Z" fill="#1E293B" stroke="#F4B63F" stroke-width="1.4" stroke-linejoin="round"/>
+<path class="cat-ear" d="M49 24L60 15L57 33Z" fill="#1E293B" stroke="#F4B63F" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M21 28L20 20L27 24Z" fill="#FB7185" opacity=".75"/>
+<path d="M51 24L57 19L55 28Z" fill="#FB7185" opacity=".75"/>
+<circle cx="39" cy="34" r="15" fill="#1E293B" stroke="#F4B63F" stroke-width="1.4"/>
+<ellipse class="cat-eye" cx="33" cy="33" rx="2.3" ry="2.8" fill="#FDE047"/>
+<ellipse class="cat-eye" cx="45" cy="33" rx="2.3" ry="2.8" fill="#FDE047"/>
+<circle cx="33.4" cy="32.5" r=".9" fill="#0F172A"/>
+<circle cx="45.4" cy="32.5" r=".9" fill="#0F172A"/>
+<path d="M37.5 37L40.5 37L39 39Z" fill="#FB7185"/>
+<path d="M36 40Q39 42.5 42 40" stroke="#CBD5E1" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M27 36L20 35M27 39L20 40M51 36L58 35M51 39L58 40" stroke="#94A3B8" stroke-width="1" stroke-linecap="round"/>
+<ellipse cx="28" cy="49" rx="5" ry="3" fill="#334155" stroke="#F4B63F" stroke-width="1"/>
+<ellipse cx="50" cy="49" rx="5" ry="3" fill="#334155" stroke="#F4B63F" stroke-width="1"/>
+</svg>
+</div>
+<label class="sr" for="msg" style="position:absolute;left:-9999px">Message</label><textarea id="msg" placeholder="Tell me about your project, timeline, or idea..."></textarea>
+<div class="act"><a class="wa" id="wa" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg><span><b>WhatsApp</b><small>+91 9780387265</small></span></a><a class="em" id="em"><svg class="i"><use href="#sd"/></svg><span><b>Email</b><small>luxmankumar628@gmail.com</small></span></a></div>
+</div>
+</div>
+<p class="note">Usually responds within 24 hours &middot; Zirakpur &amp; Ludhiana, Punjab &middot; <a href="https://github.com/mraadrsh45" target="_blank" rel="noopener" style="color:var(--acc2)">GitHub</a> &middot; <a href="https://www.linkedin.com/in/luxman-kumar" target="_blank" rel="noopener" style="color:var(--acc2)">LinkedIn</a></p>
+</section>
+
+<div class="modal" id="res-modal" role="dialog" aria-modal="true" aria-labelledby="res-title">
+<div class="mbox"><div class="mhead"><h3 id="res-title">Request Luxman's Resume</h3><button type="button" id="cls-res" aria-label="Close">&times;</button></div>
+<form id="res-form" novalidate>
+<div class="fg"><label for="r-phone">Contact Number (Optional)</label><div class="ph-row"><select id="r-country" aria-label="Country code"><option value="+91|10">IN (+91)</option><option value="+1|10">US (+1)</option><option value="+1|10">CA (+1)</option><option value="+44|10">UK (+44)</option><option value="+971|9">AE (+971)</option><option value="+61|9">AU (+61)</option><option value="+65|8">SG (+65)</option><option value="+49|11">DE (+49)</option><option value="+33|9">FR (+33)</option><option value="+81|10">JP (+81)</option></select><input id="r-phone" name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number (optional)"></div><span class="ph-hint" id="r-ph-hint">Optional &middot; Enter 10 digits for IN (+91)</span></div>
+<div class="fg"><label for="r-email">Your Email ID</label><input id="r-email" name="email" type="email" placeholder="hr@company.com" required></div>
+<div class="fg"><label for="r-comp">Company Name</label><input id="r-comp" name="company" type="text" placeholder="e.g. BizBein Innovations Pvt. Ltd." required></div>
+<div class="fg"><label for="r-type">Company Category</label><select id="r-type" name="company_type" required><option value="">Select company option...</option><option>IT / Software Development</option><option>Cybersecurity &amp; Digital Forensics</option><option>AI, Robotics &amp; EdTech</option><option>Product Startup / SaaS</option><option>Recruitment / HR Agency</option><option>Other</option></select></div>
+<div class="ferr" id="r-err"></div>
+<button type="submit" class="mbtn" id="r-sub">Send &amp; Receive Resume</button>
+</form>
+<div id="r-ok" style="display:none"></div>
+</div></div>
+
+<script src="assets/common.js"></script>
+<script src="assets/portfolio.js"></script>
+</body></html>
