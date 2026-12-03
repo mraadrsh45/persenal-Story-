@@ -299,14 +299,16 @@ h2 b {
 .stage {
     position: absolute !important;
     left: 50%;
-    top: 39%;
-    width: min(38vh, 70vw, 370px);
+    top: 38%;
+    width: min(39vh, 72vw, 380px);
     aspect-ratio: 1;
     transform: translate(-50%, -50%);
-    perspective: 950px;
+    perspective: 900px;
+    transform-style: preserve-3d;
     transition: width .55s cubic-bezier(.2, .8, .2, 1), top .55s cubic-bezier(.2, .8, .2, 1);
     cursor: zoom-in
 }
+.stage::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(244,102,63,.16) 0%,rgba(56,189,248,.08) 48%,transparent 74%);pointer-events:none;z-index:0}
 
 .zoomed .stage {
     width: min(50vh, 78vw, 480px);
@@ -317,7 +319,8 @@ h2 b {
 .ly {
     position: absolute;
     inset: 0;
-    will-change: transform
+    will-change: transform;
+    transform-style: preserve-3d
 }
 
 .ly img {
@@ -330,15 +333,15 @@ h2 b {
 }
 
 .gh img {
-    filter: grayscale(1) sepia(1) saturate(2.5) hue-rotate(-14deg) brightness(1.08);
-    opacity: .18;
+    filter: grayscale(1) sepia(1) saturate(3.4) hue-rotate(-14deg) brightness(1.1);
+    opacity: .32;
     mix-blend-mode: multiply
 }
 
 :root[data-theme=dark] .gh img {
     mix-blend-mode: screen;
-    filter: grayscale(1) sepia(1) saturate(2.5) hue-rotate(175deg) brightness(.85);
-    opacity: .18
+    filter: grayscale(1) sepia(1) saturate(3.8) hue-rotate(175deg) brightness(.9);
+    opacity: .3
 }
 
 .mn img {
