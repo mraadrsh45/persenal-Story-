@@ -33,7 +33,7 @@ root.dataset.theme=tk;
   ['about','about.html','About','<circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/>'],
   ['experience','experience.html','Work','<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'],
   ['achievements','achievements.html','Tree','<path d="M12 22v-7m0-12c-3.5 0-6 2.8-6 6.2 0 2.7 1.8 4.8 4.2 5.4h3.6c2.4-.6 4.2-2.7 4.2-5.4C18 5.8 15.5 3 12 3z"/>'],
-  ['contact','contact.html','Contact','<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>']
+  ['contact','contact.html','Contact','<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>']
  ];
  var hdr=document.createElement('header');
  hdr.className='nav';
