@@ -270,13 +270,15 @@
   $('#cls-res').onclick=function(){m.classList.remove('open')};
   m.onclick=function(e){if(e.target===m)m.classList.remove('open')};
   ph.oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,cInfo().len)};
+  function downloadResume(){
+   var a=document.createElement('a');a.href='luxman2.0.pdf';a.download='Luxman_Kumar_Resume.pdf';document.body.appendChild(a);a.click();a.remove();
+  }
   function showThanks(sentOk,co,em,fullPhone,mailUrl){
    f.style.display='none';ok.style.display='block';
    var note=sentOk
-    ?'Your details (<b>'+co+'</b> · '+fullPhone+') were sent to <b>'+EMAIL+'</b>, and Luxman\'s resume has been sent to <b>'+em+'</b>.'
-    :'Please click <b>Send via Email App</b> below to deliver your details to <b>'+EMAIL+'</b> (direct web delivery requires live HTTPS hosting), or download the resume directly.';
-   ok.innerHTML='<div class="thx-card">'+THX_SVG+'<h4>Thanks for visiting my portfolio!</h4><p>'+note+'</p><div class="res-actions"><button type="button" class="pri" id="dl-res">Download Resume (.txt)</button>'+(sentOk?'':'<a href="'+mailUrl+'">Send via Email App</a>')+'</div></div><pre class="mono" style="white-space:pre-wrap;margin-top:12px;padding:12px;border-radius:10px;background:rgba(11,19,43,.7);border:1px solid var(--cb);color:#E2E8F0;line-height:1.5">'+RESUME_TEXT+'</pre>';
-   $('#dl-res').onclick=function(){var a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(RESUME_TEXT);a.download='Luxman_Kumar_Resume.txt';a.click()};
+    ?'Your details (<b>'+co+'</b> · '+fullPhone+') were sent to <b>'+EMAIL+'</b>, and Luxman\'s resume PDF has started downloading.'
+    :'Luxman\'s resume PDF has started downloading. Click <b>Send via Email App</b> below if you also want to email your details directly.';
+   ok.innerHTML='<div class="thx-card">'+THX_SVG+'<h4>Thanks for visiting my portfolio!</h4><p>'+note+'</p><div class="res-actions"><a href="luxman2.0.pdf" download="Luxman_Kumar_Resume.pdf" class="pri">Download Resume (PDF)</a>'+(sentOk?'':'<a href="'+mailUrl+'">Send via Email App</a>')+'</div></div><pre class="mono" style="white-space:pre-wrap;margin-top:12px;padding:12px;border-radius:10px;background:rgba(11,19,43,.7);border:1px solid var(--cb);color:#E2E8F0;line-height:1.5">'+RESUME_TEXT+'</pre>';
   }
   f.onsubmit=function(e){
    e.preventDefault();err.textContent='';
@@ -287,6 +289,7 @@
    if(!ty){err.textContent='Please select a company category.';$('#r-type').focus();return}
    var fullPhone=p?c.code+' '+p:'Not provided';
    var mailUrl='mailto:'+EMAIL+'?subject='+encodeURIComponent('Resume Request from '+co)+'&body='+encodeURIComponent('Phone: '+fullPhone+'\nEmail: '+em+'\nCompany: '+co+' ('+ty+')\n\nPlease send Luxman Kumar\'s resume.');
+   downloadResume();
    if(location.protocol==='file:'){showThanks(false,co,em,fullPhone,mailUrl);return}
    sub.disabled=true;sub.textContent='Sending...';
    fetch('https://formsubmit.co/ajax/'+EMAIL,{
