@@ -159,7 +159,6 @@
     var r=mk('radialGradient',{id:fg[0],cx:'35%',cy:'30%',r:'70%'},defs);
     mk('stop',{offset:'0%','stop-color':fg[1]},r);mk('stop',{offset:'55%','stop-color':fg[2]},r);mk('stop',{offset:'100%','stop-color':fg[3]},r);
    });
-   mk('path',{d:'M260 606Q550 572 840 606Q680 628 550 623Q420 628 260 606Z',fill:'rgba(15,23,42,.2)',class:'tree-ground'});
    ringEl=mk('ellipse',{cx:550,cy:588,rx:46,ry:12,class:'water-ring'});
    var seedG=mk('g',{class:'seed'});
    mk('path',{d:'M550 570C538 577 538 594 550 597C562 594 562 577 550 570Z',fill:'#D49B6A',stroke:'#5C3A21','stroke-width':'1.6'},seedG);
@@ -202,7 +201,7 @@
   var playing=false,raf;
   function cl(x){return Math.max(0,Math.min(1,x))}
   function setP(p){
-   var rainOn=p>0&&p<.36,seedOn=p>=.04,waterOn=p>=.10&&p<.38;
+   var rainOn=p>0&&p<.32,seedOn=p>=.02&&p<.26,waterOn=p>=.08&&p<.34;
    rains.forEach(function(r){r.classList.toggle('on',rainOn)});
    seedEl.classList.toggle('on',seedOn);ringEl.classList.toggle('on',waterOn);
    if(sproutEl){var sp=p>=.14?cl((p-.14)/.16):0,spFade=p>.36?1-cl((p-.36)/.14):1;sproutEl.style.transform='scale('+sp.toFixed(3)+')';sproutEl.style.opacity=(sp*spFade).toFixed(2)}

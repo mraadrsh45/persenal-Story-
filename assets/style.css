@@ -1008,8 +1008,9 @@ h1 {
 :root:not([data-theme=dark]) .ach .real-tree,:root:not([data-theme=dark]) .ach .seed,:root:not([data-theme=dark]) .ach .water-ring,:root:not([data-theme=dark]) .ach .sprout,:root:not([data-theme=dark]) .ach .tree-ground{filter:grayscale(1) contrast(1.18)}
 :root[data-theme=dark] .ach .real-tree{display:none}
 :root:not([data-theme=dark]) .ach .sakura-tree{display:none}
-:root[data-theme=dark] .ach .sakura-tree{filter:grayscale(1) contrast(1.12) drop-shadow(0 14px 26px rgba(0,0,0,.45))}
-.real-tree,.sakura-tree{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom center;pointer-events:none;transform-origin:50% 94%;opacity:0;clip-path:inset(100% 0 0 0);filter:drop-shadow(0 14px 26px rgba(0,0,0,.3));transition:filter .5s}
+:root[data-theme=dark] .ach .sakura-tree{filter:grayscale(1) contrast(1.08) drop-shadow(0 12px 24px rgba(0,0,0,.4))}
+.real-tree,.sakura-tree{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom center;pointer-events:none;transform-origin:50% 94%;opacity:0;clip-path:inset(100% 0 0 0);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 84%,rgba(0,0,0,.55) 92%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 84%,rgba(0,0,0,.55) 92%,transparent 100%);filter:drop-shadow(0 14px 26px rgba(0,0,0,.28));transition:filter .5s}
+.tree::after{content:"";position:absolute;left:22%;right:22%;bottom:5%;height:26px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.38) 0%,rgba(0,0,0,.14) 55%,transparent 80%);filter:blur(6px);pointer-events:none;z-index:0}
 .ach-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .hd{width:100%;max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap}
 /* Organic Sakura Branch Growth + Staggered Blossom Clusters + Wind Sway */
